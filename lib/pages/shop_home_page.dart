@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:laboratorul_unu/pages/product_details_page.dart';
 import '../models/product.dart';
 import '../widgets/banner_section.dart';
 import '../widgets/section_header.dart';
@@ -52,8 +53,15 @@ class ShopHomePage extends StatelessWidget {
               return Padding(
                 padding: const EdgeInsets.only(right: 12),
                 child: ProductCard(
-                  product: saleProducts[index],
-                  onTap: () {},
+                    product: saleProducts[index],
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => ProductDetailsPage(product: saleProducts[index]),
+                        ),
+                      );
+                    },
                   onFavorite: () {},
                 ),
               );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/product.dart';
 import '../constants/colors.dart';
 import '../constants/text_styles.dart';
+import '../pages/product_details_page.dart';
 
 class ProductCard extends StatelessWidget {
   final Product product;
@@ -18,9 +19,18 @@ class ProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap,
+      onTap: onTap ??
+              () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => ProductDetailsPage(product: product),
+              ),
+            );
+          },
       child: Container(
         width: 148,
+        height: 280,
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(8),
@@ -28,7 +38,7 @@ class ProductCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildImageSection(),
+            Expanded(child: _buildImageSection()),
             const SizedBox(height: 8),
             _buildRatingSection(),
             const SizedBox(height: 6),
@@ -37,6 +47,7 @@ class ProductCard extends StatelessWidget {
             _buildNameText(),
             const SizedBox(height: 4),
             _buildPriceSection(),
+            const SizedBox(height: 8),
           ],
         ),
       ),
@@ -50,8 +61,8 @@ class ProductCard extends StatelessWidget {
           borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
           child: Image.asset(
             product.imagePath,
-            height: 184,
             width: double.infinity,
+            height: double.infinity,
             fit: BoxFit.cover,
           ),
         ),
