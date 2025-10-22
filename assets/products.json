@@ -1,0 +1,55 @@
+[
+  {
+    "id": "1",
+    "brand": "Dorothy Perkins",
+    "name": "Evening Dress",
+    "price": 15,
+    "discountPrice": 12,
+    "imagePath": "assets/images/product_1.jpg",
+    "rating": 5,
+    "reviewCount": 10,
+    "badge": "-20%"
+  },
+  {
+    "id": "2",
+    "brand": "Sitlly",
+    "name": "Sport Dress",
+    "price": 22,
+    "discountPrice": 19,
+    "imagePath": "assets/images/product_2.jpg",
+    "rating": 5,
+    "reviewCount": 10,
+    "badge": "-15%"
+  },
+  {
+    "id": "3",
+    "brand": "Dorothy Perkins",
+    "name": "Sport Dress",
+    "price": 14,
+    "discountPrice": 12,
+    "imagePath": "assets/images/product_3.jpg",
+    "rating": 5,
+    "reviewCount": 10,
+    "badge": "-20%"
+  },
+  {
+    "id": "4",
+    "brand": "BrandX",
+    "name": "Lovely T-Shirt",
+    "price": 10,
+    "imagePath": "assets/images/new_product_1.jpg",
+    "rating": 4,
+    "reviewCount": 5,
+    "badge": "NEW"
+  },
+  {
+    "id": "5",
+    "brand": "BrandY",
+    "name": "Casual Blouse",
+    "price": 20,
+    "imagePath": "assets/images/new_product_2.jpg",
+    "rating": 4,
+    "reviewCount": 8,
+    "badge": "NEW"
+  }
+]

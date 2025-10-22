@@ -21,8 +21,17 @@ class Product {
     this.badge,
   });
 
-  int get discountPercent {
-    if (discountPrice == null) return 0;
-    return ((price - discountPrice!) / price * 100).round();
+  factory Product.fromJson(Map<String, dynamic> json) {
+    return Product(
+      id: json['id'],
+      brand: json['brand'],
+      name: json['name'],
+      price: (json['price'] as num).toDouble(),
+      discountPrice: json['discountPrice'] != null ? (json['discountPrice'] as num).toDouble() : null,
+      imagePath: json['imagePath'],
+      rating: json['rating'] != null ? (json['rating'] as num).toDouble() : 0,
+      reviewCount: json['reviewCount'] ?? 0,
+      badge: json['badge'],
+    );
   }
 }
