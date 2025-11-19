@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import '../models/product.dart';
-import '../constants/colors.dart';
-import '../constants/text_styles.dart';
+import '../../core/constants/colors.dart';
+import '../../core/constants/text_styles.dart';
+import '../../domain/entities/product.dart';
 import '../pages/product_details_page.dart';
+import '../widgets/safe_network_image.dart';
 
 class ProductCard extends StatelessWidget {
   final Product product;
@@ -18,6 +19,8 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final String? badge = _computeBadge(product);
+
     return GestureDetector(
       onTap: onTap ??
               () {
@@ -38,7 +41,7 @@ class ProductCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(child: _buildImageSection()),
+            Expanded(child: _buildImageSection(badge)),
             const SizedBox(height: 8),
             _buildRatingSection(),
             const SizedBox(height: 6),
@@ -54,19 +57,33 @@ class ProductCard extends StatelessWidget {
     );
   }
 
-  Widget _buildImageSection() {
+  // ------------------------------------------------
+  // BADGE LOGIC: NEW / -XX%
+  // ------------------------------------------------
+  String? _computeBadge(Product p) {
+    if (p.discountValue != null && p.discountValue! > 0) {
+      return "-${p.discountValue!.round()}%";
+    }
+    if (p.isNew) return "NEW";
+    return null;
+  }
+
+  // ------------------------------------------------
+  // IMAGE + BADGE + FAVORITE BUTTON
+  // ------------------------------------------------
+  Widget _buildImageSection(String? badge) {
     return Stack(
       children: [
-        ClipRRect(
+        SafeNetworkImage(
+          url: product.imageUrl,
+          width: double.infinity,
+          height: double.infinity,
+          fit: BoxFit.cover,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
-          child: Image.asset(
-            product.imagePath,
-            width: double.infinity,
-            height: double.infinity,
-            fit: BoxFit.cover,
-          ),
         ),
-        if (product.badge != null) _buildBadge(),
+
+        if (badge != null) _buildBadge(badge),
+
         Positioned(
           bottom: 8,
           right: 8,
@@ -76,20 +93,18 @@ class ProductCard extends StatelessWidget {
     );
   }
 
-  Widget _buildBadge() {
+  Widget _buildBadge(String badge) {
     return Positioned(
       top: 8,
       left: 8,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 7),
         decoration: BoxDecoration(
-          color: product.badge == 'NEW'
-              ? AppColors.black
-              : AppColors.primaryRed,
+          color: badge == "NEW" ? AppColors.black : AppColors.primaryRed,
           borderRadius: BorderRadius.circular(29),
         ),
         child: Text(
-          product.badge!,
+          badge,
           style: AppTextStyles.smallBold.copyWith(
             color: AppColors.white,
           ),
@@ -116,15 +131,18 @@ class ProductCard extends StatelessWidget {
       child: IconButton(
         padding: EdgeInsets.zero,
         onPressed: onFavorite,
-        icon: const Icon(
-          Icons.favorite_border,
+        icon: Icon(
+          product.isFavorite ? Icons.favorite : Icons.favorite_border,
           size: 18,
-          color: AppColors.textGray,
+          color: AppColors.primaryRed,
         ),
       ),
     );
   }
 
+  // ------------------------------------------------
+  // RATING
+  // ------------------------------------------------
   Widget _buildRatingSection() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -150,6 +168,9 @@ class ProductCard extends StatelessWidget {
     );
   }
 
+  // ------------------------------------------------
+  // BRAND
+  // ------------------------------------------------
   Widget _buildBrandText() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -162,6 +183,9 @@ class ProductCard extends StatelessWidget {
     );
   }
 
+  // ------------------------------------------------
+  // NAME
+  // ------------------------------------------------
   Widget _buildNameText() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -174,14 +198,17 @@ class ProductCard extends StatelessWidget {
     );
   }
 
+  // ------------------------------------------------
+  // PRICE
+  // ------------------------------------------------
   Widget _buildPriceSection() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Row(
         children: [
-          if (product.discountPrice != null) ...[
+          if (product.oldPrice != null) ...[
             Text(
-              '\$${product.price.toStringAsFixed(0)}',
+              '\$${product.oldPrice!.toStringAsFixed(0)}',
               style: AppTextStyles.small.copyWith(
                 decoration: TextDecoration.lineThrough,
               ),
@@ -189,7 +216,7 @@ class ProductCard extends StatelessWidget {
             const SizedBox(width: 4),
           ],
           Text(
-            '\$${(product.discountPrice ?? product.price).toStringAsFixed(0)}',
+            '\$${product.price.toStringAsFixed(0)}',
             style: const TextStyle(
               fontSize: 14,
               color: AppColors.primaryRed,

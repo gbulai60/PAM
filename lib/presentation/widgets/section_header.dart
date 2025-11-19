@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import '../constants/colors.dart';
-import '../constants/text_styles.dart';
+
+import '../../core/constants/colors.dart';
+import '../../core/constants/text_styles.dart';
 
 class SectionHeader extends StatelessWidget {
   final String title;
